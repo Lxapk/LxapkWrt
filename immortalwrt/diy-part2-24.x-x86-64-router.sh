@@ -168,7 +168,7 @@ echo "CONFIG_TARGET_KERNEL_PARTSIZE=256" >> .config
 sed -i "/CONFIG_TARGET_ROOTFS_PARTSIZE/d" .config
 echo "CONFIG_TARGET_ROOTFS_PARTSIZE=1024" >> .config
 # 调整 GRUB_TIMEOUT
-sed -i 's/CONFIG_GRUB_TIMEOUT="3"/CONFIG_GRUB_TIMEOUT="1"/' .config
+sed -i "s/CONFIG_GRUB_TIMEOUT=\"3\"/CONFIG_GRUB_TIMEOUT=\"1\"/" .config
 ## 不生成 EXT4 硬盘格式镜像
 config_del TARGET_ROOTFS_EXT4FS
 ## 不生成非 EFI 镜像
@@ -272,13 +272,8 @@ git clone --depth 1 https://github.com/Lxapk/LxapkWrt-Packages.git package/custo
 clean_packages package/custom
 
 # golang
-# 不要整目录替换 feeds/packages/lang/golang！
-# 24.10 的 lang/golang 是与本分支 include/、toolchain/golang 配套的整套 mk
-# （golang-values.mk / golang-host-build.mk / golang-compiler.mk / golang-package.mk），
-# 用 LxapkWrt-Packages 的单版本 golang（Go 1.26.x，sbwml 形态）覆盖会破坏这套契约，
-# 导致编译阶段失败。保持 feed 自带 golang 即可。
-# 确有高版本需求时，按分支克隆对应版本，例如：
-#   git clone https://github.com/sbwml/packages_lang_golang -b 26.x feeds/packages/lang/golang
+rm -rf feeds/packages/lang/golang
+mv package/custom/golang feeds/packages/lang/
 
 # argon 主题
 config_package_add luci-theme-argon
