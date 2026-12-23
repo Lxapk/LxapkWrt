@@ -77,7 +77,7 @@ EOF
 # 运行 oldconfig 处理新增选项，避免后续 defconfig 重置
 yes "" | make oldconfig
 ##########################
-#设置官方默认包+网络优化https://downloads.immortalwrt.org/releases/24.10.2/targets/x86/64/profiles.json
+#设置官方默认包+网络优化https://downloads.immortalwrt.org/releases/25.12.2/targets/x86/64/profiles.json
 default_packages=(
     "autocore",
     "automount",
@@ -134,7 +134,7 @@ default_packages=(
     "nftables",
     "odhcp6c",
     "odhcpd-ipv6only",
-    "opkg",
+    "apk-openssl",
     "partx-utils",
     "ppp",
     "ppp-mod-pppoe",
@@ -272,8 +272,12 @@ git clone --depth 1 https://github.com/Lxapk/LxapkWrt-Packages.git package/custo
 clean_packages package/custom
 
 # golang
-rm -rf feeds/packages/lang/golang
-mv package/custom/golang feeds/packages/lang/
+# 注意：不要整目录替换 feeds/packages/lang/golang。
+# 25.12 的 lang/golang 已重构为 golang1.26 / golang1.27 多版本目录结构，
+# 并带 golang-bootstrap、golang-version.mk 等配套文件；
+# 用 LxapkWrt-Packages 的单版本 golang 覆盖会直接破坏该结构，编译阶段失败。
+# 保持 feed 自带 golang；确有高版本需求时按分支克隆对应版本，例如：
+#   git clone https://github.com/sbwml/packages_lang_golang -b 26.x feeds/packages/lang/golang
 
 # argon 主题
 config_package_add luci-theme-argon
