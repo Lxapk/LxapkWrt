@@ -272,12 +272,8 @@ git clone --depth 1 https://github.com/Lxapk/LxapkWrt-Packages.git package/custo
 clean_packages package/custom
 
 # golang
-# 不要整目录替换 feeds/packages/lang/golang！
-# 25.12 的 lang/golang 已重构为多版本目录结构（golang1.26 / golang1.27 /
-# golang-bootstrap / golang-version.mk 等），用 LxapkWrt-Packages 的单版本
-# golang（Go 1.26.x，sbwml 形态）覆盖会直接破坏该结构，编译阶段失败。
-# 保持 feed 自带 golang 即可。确有高版本需求时，按分支克隆对应版本，例如：
-#   git clone https://github.com/sbwml/packages_lang_golang -b 26.x feeds/packages/lang/golang
+rm -rf feeds/packages/lang/golang
+mv package/custom/golang feeds/packages/lang/
 
 # argon 主题
 config_package_add luci-theme-argon
