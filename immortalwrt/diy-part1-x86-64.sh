@@ -25,7 +25,8 @@ sed -i 's,noinitrd,noinitrd mitigations=off,g' target/linux/x86/image/grub-efi.c
 sed -i 's,noinitrd,noinitrd mitigations=off,g' target/linux/x86/image/grub-iso.cfg
 sed -i 's,noinitrd,noinitrd mitigations=off,g' target/linux/x86/image/grub-pc.cfg
 
-# 禁用与当前内核不兼容的 952 conntrack 补丁（上游新增后未 refresh，24.10/25.12 均失效）
+# 删除与当前内核不兼容的 952 conntrack 补丁（上游新增后未 refresh，24.10/25.12 均失效）
+# 注意：改名（如 .patch.disabled）无效，quilt 仍会把它当补丁应用，必须删除或移出该目录
 for p in target/linux/generic/hack-*/952-*conntrack-events-support-multiple-registrant.patch; do
-  [ -f "$p" ] && mv "$p" "$p.disabled" && echo "Disabled: $p"
+  [ -f "$p" ] && rm -f "$p" && echo "Removed: $p"
 done
