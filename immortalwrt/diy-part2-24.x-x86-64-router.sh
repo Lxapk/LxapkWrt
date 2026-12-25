@@ -276,6 +276,10 @@ rm -rf feeds/packages/lang/golang
 mv package/custom/golang feeds/packages/lang/
 
 # argon 主题
+# Argon 3.x 已内置配置功能（custom 里的 luci-theme-argon 3.2.3）；
+# feed 里旧版独立 luci-app-argon-config 会生成同名 i18n 包且依赖旧插件，必须移除
+rm -rf feeds/luci/applications/luci-app-argon-config
+rm -rf package/feeds/luci/luci-app-argon-config
 config_package_add luci-theme-argon
 sed -i 's/luci-theme-bootstrap/luci-theme-argon/g' feeds/luci/collections/luci/Makefile
 
